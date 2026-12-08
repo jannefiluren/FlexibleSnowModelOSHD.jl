@@ -48,6 +48,7 @@ $(TYPEDFIELDS)
     Udir::MF = fill(NaN, Nx, Ny)
 
     # Snowfall tracking variables
+    # shortcut: Float64 only to match the legacy output, move to Tf when that is dropped
     "Total snowfall over 24h (kg/m^2); Float64 to match the legacy matlab/fortran"
     Sf24h_f64::MF64 = zeros(Nx, Ny)
     "Snowfall over the last 24h (kg/m^2); Float64 to match the legacy matlab/fortran"

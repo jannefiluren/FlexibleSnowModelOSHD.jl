@@ -32,6 +32,9 @@ every scope.
 - **Do not narrate the task or history:** no "added for X", "fixes Y", "was
   CANMOD==0 before", and no references to callers. A `TODO` is tolerated during
   active development but should be removed before merging.
+- **No references to the MATLAB system:** no "port of", no MATLAB names or flags,
+  no differences from MATLAB; such comparisons belong in the docs. The only
+  exception is a live compatibility constraint (bit identity, file format).
 - Docstrings on public functions are separate and encouraged — this rule governs
   in-body and inline comments, not docstrings.
 
@@ -43,3 +46,4 @@ Examples:
   block that computes them — names the block's purpose
 - ✅ `# 0.05 m snow-depth threshold stabilises tuning-point runs (vs fsnow)`
 - ✅ `# keep Usc here: dropping it would break bit-identity vs the baseline`
+- ❌ `# port of the MATLAB snow_albedo.m` — provenance, belongs in the docs
