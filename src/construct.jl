@@ -11,7 +11,7 @@ function FSM(
         grid::Grid{Tf}, landuse::Dict;
         arch::AbstractArchitecture = CPU(),
         active = trues(grid.Nx, grid.Ny),
-        params = Parameters{Tf}(),
+        params = Parameters{Tf}(grid),
         land_cover = OpenCover{Tf}(),
         substrate = SoilSubstrate{Tf}(),
         snow_albedo = PrognosticAlbedo{Tf}(grid),

@@ -8,7 +8,9 @@ kernels.
 
 $(TYPEDFIELDS)
 """
-@kwdef struct Parameters{Tf}
+@kwdef struct Parameters{Tf} #GT, Tf, MF <: AbstractMatrix{Tf}
+    # grid::GT
+
     "Time step (s)"
     dt::Tf = 3600
     "Temperature measurement height (m)"
@@ -40,10 +42,16 @@ $(TYPEDFIELDS)
     "Initial soil moisture as fraction of saturation"
     fsat::Tf = 0.5
     "Initial soil layer temperatures (K)"
-    Tprof::Tf = 285
+    Tprof::Matrix{Tf} #MF = 285 * ones(grid.Nx, grid.Ny)
 end
 
-function Base.show(io::IO, params::Parameters{Tf}) where {Tf}
+function Parameters{Tf}(grid::Grid; Tprof = 285, kwargs...) where {Tf}
+    T = Tprof isa Number         ? fill(Tf(Tprof), grid.Nx, grid.Ny) :
+        Tprof isa AbstractVector ? reshape(Tf.(Tprof), grid.Nx, grid.Ny) : Matrix{Tf}(Tprof)
+    return Parameters{Tf}(; Tprof = T, kwargs...)
+end
+
+function Base.show(io::IO, params::Parameters{Tf}) where {Tf} #Tf
     print(io, "Parameters", '\n')
     print(io, "├── Precision: ", Tf, '\n')
     fields = propertynames(params)

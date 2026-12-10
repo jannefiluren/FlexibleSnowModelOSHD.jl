@@ -19,7 +19,7 @@ end
     grid::GT
     ALRADT::Bool = true                       # Aspect-dependent decay tuning
     adm::Tf = 100                             # Melting snow albedo decay time (h)
-    amin::Tf = 0.6                            # Minimum albedo for melting snow (-)
+    amin::MF = 0.6 * ones(grid.Nx, grid.Ny)   # Minimum albedo for melting snow (-)
     Sfmin::Tf = 10                            # Minimum snowfall over 24h to refresh albedo (kg/m^2)
     afs::MF = 0.86 * ones(grid.Nx, grid.Ny)   # Maximum albedo for fresh snow (-)
     adc::MF = 1000 * ones(grid.Nx, grid.Ny)   # Cold snow albedo decay time (h)
@@ -98,6 +98,7 @@ end
     adc_loc = c.adc[i, j]
     adm_loc = c.adm
     afs_loc = c.afs[i, j]
+    amin_loc = c.amin[i, j]
 
     SWEtmp = zero(Tf)
     for si in 1:size(Sice, 1)
@@ -121,7 +122,7 @@ end
     # Temperature dependent albedo update
     a = albs[i, j]
     if (Tsrf[i, j] >= Tm)
-        a = (a - c.amin) * exp(-(dt / Tf(3600)) / adm_loc) + c.amin
+        a = (a - amin_loc) * exp(-(dt / Tf(3600)) / adm_loc) + amin_loc
     else
         a = a - (dt / Tf(3600)) / adc_loc
     end
@@ -141,8 +142,8 @@ end
     if (a > afs_loc)
         a = afs_loc
     end
-    if (a < c.amin)
-        a = c.amin
+    if (a < amin_loc)
+        a = amin_loc
     end
     albs[i, j] = a
     return nothing
